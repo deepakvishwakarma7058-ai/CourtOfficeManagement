@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="bi bi-file-earmark-bar-graph"></i> Reports
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>📂 All Cases</h4>
+                <p>View all registered cases.</p>
+
+                <a href="{% url 'all_cases_report' %}"
+                   class="btn btn-primary">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>⏳ Pending Cases</h4>
+                <p>Cases that are still pending.</p>
+
+                <a href="#" class="btn btn-warning disabled">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>✅ Closed Cases</h4>
+                <p>Cases that have been closed.</p>
+
+                <a href="#" class="btn btn-warning disabled">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>📅 Hearings</h4>
+                <p>All scheduled hearings.</p>
+
+                <a href="#" class="btn btn-warning disabled">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>👨‍⚖️ Judge Report</h4>
+                <p>Cases grouped by judge.</p>
+
+                <a href="#" class="btn btn-warning disabled">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h4>👨‍💼 Advocate Report</h4>
+                <p>Cases grouped by advocate.</p>
+
+                <a href="#" class="btn btn-warning disabled">
+                    View Report
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">All Cases</h2>
+
+<form method="GET" class="row mb-4">
+
+    <div class="col-md-10">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            class="form-control"
+            placeholder="Search by Case No, Petitioner, Advocate, Judge..."
+        >
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+            🔍 Search
+        </button>
+    </div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Case Number</th>
+            <th>Title</th>
+            <th>Petitioner</th>
+            <th>Respondent</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for case in cases %}
+
+    <tr>
+        <td>
+            <a href="{% url 'case_detail' case.id %}">
+                {{ case.case_number }}
+            </a>
+        </td>
+
+        <td>{{ case.case_title }}</td>
+        <td>{{ case.petitioner }}</td>
+        <td>{{ case.respondent }}</td>
+        <td>{{ case.status }}</td>
+
+        <td>
+            {% if request.user.groups.first.name == "Admin" or request.user.groups.first.name == "Clerk" %}
+        <a href="{% url 'edit_case' case.id %}" class="btn btn-warning btn-sm">
+        Edit
+        </a>
+        {% endif %}
+
+            {% if request.user.groups.first.name == "Admin" %}
+        <a href="{% url 'delete_case' case.id %}" class="btn btn-danger btn-sm">
+        Delete
+        </a>
+       {% endif %}
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6" class="text-center">
+            No cases found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="bi bi-speedometer2"></i> Dashboard
+</h2>
+
+<!-- Statistics Cards -->
+<div class="row">
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow bg-primary text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-folder2-open fs-1"></i>
+                <h5 class="mt-2">Total Cases</h5>
+                <h2>{{ total_cases }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow bg-warning text-dark">
+            <div class="card-body text-center">
+                <i class="bi bi-hourglass-split fs-1"></i>
+                <h5 class="mt-2">Pending</h5>
+                <h2>{{ pending_cases }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow bg-success text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-play-circle fs-1"></i>
+                <h5 class="mt-2">Running</h5>
+                <h2>{{ running_cases }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card shadow bg-danger text-white">
+            <div class="card-body text-center">
+                <i class="bi bi-check-circle fs-1"></i>
+                <h5 class="mt-2">Closed</h5>
+                <h2>{{ closed_cases }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Quick Actions -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-lightning-charge"></i> Quick Actions
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'add_case' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-circle"></i>
+                    Add Case
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'case_list' %}" class="btn btn-success w-100">
+                    <i class="bi bi-folder2-open"></i>
+                    View Cases
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'add_hearing' %}" class="btn btn-warning w-100">
+                    <i class="bi bi-calendar-plus"></i>
+                    Add Hearing
+                </a>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <a href="{% url 'hearing_list' %}" class="btn btn-info w-100 text-white">
+                    <i class="bi bi-calendar-event"></i>
+                    View Hearings
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Today's Hearings -->
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-calendar-check"></i>
+            Today's Hearings
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Case No</th>
+                    <th>Purpose</th>
+                    <th>Judge</th>
+                    <th>Court</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for hearing in todays_hearings %}
+
+                <tr>
+                    <td>{{ hearing.case.case_number }}</td>
+                    <td>{{ hearing.purpose }}</td>
+                    <td>{{ hearing.case.judge_name }}</td>
+                    <td>{{ hearing.case.court_name }}</td>
+                    <td>
+                        <span class="badge bg-success">
+                            {{ hearing.status }}
+                        </span>
+                    </td>
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No hearings today.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Upcoming Hearings -->
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-warning">
+        <h5 class="mb-0">
+            <i class="bi bi-calendar-week"></i>
+            Upcoming Hearings (Next 7 Days)
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Case No</th>
+                    <th>Purpose</th>
+                    <th>Judge</th>
+                    <th>Court</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for hearing in upcoming_hearings %}
+
+            <tr>
+                <td>{{ hearing.hearing_date }}</td>
+                <td>{{ hearing.case.case_number }}</td>
+                <td>{{ hearing.purpose }}</td>
+                <td>{{ hearing.case.judge_name }}</td>
+                <td>{{ hearing.case.court_name }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5" class="text-center">
+                    No upcoming hearings.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Recent Cases -->
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+            <i class="bi bi-clock-history"></i>
+            Recent Cases
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Case Number</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for case in recent_cases %}
+
+            <tr>
+                <td>
+                    <a href="{% url 'case_detail' case.id %}">
+                        {{ case.case_number }}
+                    </a>
+                </td>
+
+                <td>{{ case.case_title }}</td>
+
+                <td>
+                    {% if case.status == "Pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif case.status == "Running" %}
+                        <span class="badge bg-primary">Running</span>
+                    {% else %}
+                        <span class="badge bg-success">Closed</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="3" class="text-center">
+                    No recent cases found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

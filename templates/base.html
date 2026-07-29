@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Court Office Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        .sidebar{
+            min-height:100vh;
+            background:#212529;
+            color:white;
+            padding-top:20px;
+        }
+
+        .sidebar h4{
+            font-weight:bold;
+        }
+
+        .sidebar a{
+            color:white;
+            text-decoration:none;
+            display:block;
+            padding:12px 20px;
+            transition:0.3s;
+        }
+
+        .sidebar a:hover{
+            background:#0d6efd;
+            color:white;
+        }
+
+        .main-content{
+            background:#f4f6f9;
+            min-height:100vh;
+        }
+
+        .navbar{
+            border-radius:10px;
+        }
+
+        .card{
+            border:none;
+            border-radius:12px;
+        }
+
+        table{
+            background:white;
+        }
+
+        .table th,
+        .table td{
+            vertical-align:middle;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <h4 class="text-center">
+                <i class="bi bi-bank"></i> CORMS
+            </h4>
+
+            <hr>
+
+            <a href="{% url 'home' %}">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'case_list' %}">
+                <i class="bi bi-folder2-open"></i>
+                Cases
+            </a>
+
+            <a href="{% url 'add_case' %}">
+                <i class="bi bi-plus-circle"></i>
+                Add Case
+            </a>
+
+            <a href="{% url 'hearing_list' %}">
+                <i class="bi bi-calendar-event"></i>
+                Hearings
+            </a>
+
+            <a href="{% url 'add_hearing' %}">
+                <i class="bi bi-calendar-plus"></i>
+                Add Hearing
+            </a>
+
+            <a href="{% url 'reports' %}">
+                <i class="bi bi-file-earmark-bar-graph"></i>
+                Reports
+            </a>
+
+            <a href="#">
+                <i class="bi bi-people"></i>
+                Users
+            </a>
+
+            <a href="#">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+            <hr>
+
+            {% if user.is_authenticated %}
+
+            <div class="text-center text-white mb-2">
+                <small>Logged in as</small><br>
+                <strong>{{ user.username }}</strong>
+            </div>
+
+            <a href="{% url 'logout' %}">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 main-content">
+
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mt-3 mb-4">
+
+                <div class="container-fluid">
+
+                    <h3 class="mb-0">
+                        🏛️ Court Office Management System
+                    </h3>
+
+                </div>
+
+            </nav>
+
+            <!-- Page Content -->
+            <div class="container-fluid">
+
+                {% block content %}
+                {% endblock %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

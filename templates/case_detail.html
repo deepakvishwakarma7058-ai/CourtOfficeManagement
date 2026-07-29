@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Case Details</h2>
+
+<div class="card shadow p-4 mb-4">
+
+    <h4>{{ case.case_title }}</h4>
+
+    <table class="table">
+        <tr>
+            <th>Case Number</th>
+            <td>{{ case.case_number }}</td>
+        </tr>
+
+        <tr>
+            <th>Petitioner</th>
+            <td>{{ case.petitioner }}</td>
+        </tr>
+
+        <tr>
+            <th>Respondent</th>
+            <td>{{ case.respondent }}</td>
+        </tr>
+
+        <tr>
+            <th>Advocate</th>
+            <td>{{ case.advocate_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Judge</th>
+            <td>{{ case.judge_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Court</th>
+            <td>{{ case.court_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>{{ case.status }}</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+<h3>Hearing History</h3>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Purpose</th>
+            <th>Next Hearing</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        
+
+    {% for hearing in hearings %}
+
+    <tr>
+        <td>{{ hearing.hearing_date }}</td>
+        <td>{{ hearing.purpose }}</td>
+        <td>{{ hearing.next_hearing_date }}</td>
+        <td>{{ hearing.status }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4" class="text-center">
+            No hearings found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+    <hr>
+
+<h3>Documents</h3>
+
+<a href="{% url 'upload_document' case.id %}" class="btn btn-primary mb-3">
+    📤 Upload New Document
+</a>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Uploaded On</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for document in documents %}
+
+    <tr>
+        <td>{{ document.title }}</td>
+
+        <td>{{ document.uploaded_at|date:"d M Y H:i" }}</td>
+
+        <td>
+            <a href="{{ document.file.url }}"
+               class="btn btn-success btn-sm"
+               target="_blank">
+                📥 Download
+            </a>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3" class="text-center">
+            No documents uploaded.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+
+
+</table>
+
+{% endblock %}
